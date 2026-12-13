@@ -9,7 +9,7 @@
 
 ## Призначення
 
-Репозиторій містить конфігурацію AI-агента GitHub Copilot для генерації, складання, тестування та перевірки кросплатформного Python Hello World. Код застосунку буде створено агентом окремою командою; цей початковий набір містить лише файли агента, команди та документацію.
+Репозиторій містить AI-агента GitHub Copilot та кросплатформний Python-застосунок Hello World. Пакет `hello_app` надає `add(a, b)` і `greet(name)`, а також запускається як модуль Python.
 
 ## Як запустити агента
 
@@ -26,7 +26,7 @@
 
 ## Як запустити проєкт
 
-Після створення застосунку агентом на Windows відкрийте `cmd` у корені репозиторію:
+На Windows відкрийте `cmd` у корені репозиторію:
 
 ```bat
 python -m venv .venv
@@ -35,10 +35,20 @@ python -m pip install -r requirements-dev.txt
 run.bat
 ```
 
-Для повної перевірки на Windows:
+Для повної перевірки тестів, збірки та smoke-тесту на Windows:
 
 ```bat
 ci.bat
 ```
 
-На Linux/macOS використовуйте `./run.sh` для запуску або `./ci.sh` для тестів і збірки. Сценарії CI створюють `.venv`, запускають pytest, збирають executable через PyInstaller і виконують smoke-тест. GitHub Actions запускає цю перевірку на Ubuntu, Windows і macOS.
+На Linux/macOS використовуйте `bash run.sh` для запуску або `bash ci.sh` для тестів і збірки. Сценарії CI створюють `.venv`, запускають pytest, збирають executable через PyInstaller і виконують smoke-тест.
+
+## Перевірки
+
+Запустити лише обов'язковий тест додавання:
+
+```bat
+.venv\Scripts\python.exe -m pytest -k test_BasicAddition
+```
+
+GitHub Actions виконує CI на Ubuntu, Windows і macOS.
